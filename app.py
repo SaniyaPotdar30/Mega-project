@@ -134,6 +134,12 @@ craft_text_detector.get_prediction = patched_get_prediction
 from preprocessor import preprocess_image
 from detector import CraftDetector, EastDetector
 from ocr import OCREngine
+from quality_checker import (
+    estimate_character_height,
+    get_upscale_factor,
+    upscale_and_enhance,
+    check_image_quality_and_upscale
+)
 
 # ==========================================
 # Flask App Setup
@@ -189,6 +195,50 @@ def home():
 @app.route('/health', methods=['GET'])
 def health():
     return {"status": "healthy"}, 200
+
+# ==========================================
+# Automatic Image Quality Checker Route
+# ==========================================
+
+@app.route('/check_quality', methods=['POST'])
+def check_quality():
+    """
+    Automatic Image Quality Checker API:
+    Analyzes uploaded image using OpenCV and estimates text character height in pixels.
+    """
+    if 'image' not in request.files:
+        return jsonify({"status": "error", "error": "No image uploaded"}), 400
+
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({"status": "error", "error": "No image selected"}), 400
+
+    try:
+        file_bytes = np.frombuffer(file.read(), np.uint8)
+        if len(file_bytes) == 0:
+            return jsonify({
+                "status": "error",
+                "error": "Uploaded image file is empty."
+            }), 400
+
+        image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+
+        if image is None:
+            return jsonify({
+                "status": "error",
+                "error": "Invalid or corrupted image format."
+            }), 400
+
+        result = check_image_quality_and_upscale(image)
+
+        return jsonify(result), 200
+
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "error": f"Internal quality check error: {str(e)}"
+        }), 500
+
 # ==========================================
 # Predict Route (CRAFT + OCR Text Extraction)
 # ==========================================
@@ -213,6 +263,8 @@ def predict():
         # 2. Read uploaded image
         # --------------------------------------
         file_bytes = np.frombuffer(file.read(), np.uint8)
+        if len(file_bytes) == 0:
+            return jsonify({"status": "error", "error": "Uploaded image file is empty"}), 400
         original_image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
 
         if original_image is None:
@@ -226,7 +278,20 @@ def predict():
                 "processing_time": f"{time.time() - start_time:.2f}s"
             }), 500
 
-        (H, W) = original_image.shape[:2]
+        (orig_H, orig_W) = original_image.shape[:2]
+
+        # --------------------------------------
+        # 2.5 Auto-upscale small crops or small text using OpenCV
+        # --------------------------------------
+        quality_info = check_image_quality_and_upscale(original_image)
+        upscale_factor = quality_info.get("upscale_factor", 1)
+
+        if upscale_factor > 1:
+            active_image = upscale_and_enhance(original_image, upscale_factor)
+        else:
+            active_image = original_image
+
+        (H, W) = active_image.shape[:2]
 
         # Get preprocessing parameters from requests (dynamic frontend tuning support)
         # Default all to true to run the complete enhancement suite
@@ -239,7 +304,7 @@ def predict():
         # 3. Image Preprocessing
         # --------------------------------------
         preprocessed_image = preprocess_image(
-            original_image,
+            active_image,
             apply_grayscale=apply_grayscale,
             apply_blur=apply_blur,
             apply_contrast=apply_contrast,
@@ -254,10 +319,10 @@ def predict():
                 det_boxes = []
             
             # Crop & OCR extraction
-            text_result, regions_detail = ocr_engine.process_image_regions(original_image, det_boxes)
+            text_result, regions_detail = ocr_engine.process_image_regions(active_image, det_boxes)
             
             # Annotated visualization image
-            vis_img = original_image.copy()
+            vis_img = active_image.copy()
             for b in det_boxes:
                 pts = np.array(b, np.int32).reshape((-1, 1, 2))
                 cv2.polylines(vis_img, [pts], isClosed=True, color=box_color, thickness=2)
@@ -337,7 +402,11 @@ def predict():
             "image_base64": primary_res["image_base64"] if primary_res else "",
             "total_text_regions": primary_res["total_text_regions"] if primary_res else 0,
             "craft_boxes_count": primary_res["boxes_count"] if primary_res else 0,
-            "hardware_accelerated": detector.cuda if detector is not None else False
+            "hardware_accelerated": detector.cuda if detector is not None else False,
+            "upscale_factor": upscale_factor,
+            "original_dimensions": quality_info.get("original_dimensions", [orig_W, orig_H]),
+            "processed_dimensions": quality_info.get("processed_dimensions", [W, H]),
+            "original_text_height": quality_info.get("original_text_height")
         }
 
         if craft_res:

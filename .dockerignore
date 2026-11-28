@@ -6,3 +6,4 @@ __pycache__/
 venv/
 .env
 chroma_db/
+./k8s

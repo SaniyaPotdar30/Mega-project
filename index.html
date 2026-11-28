@@ -517,6 +517,259 @@
             border-color: rgba(255, 255, 255, 0.2);
             box-shadow: 0 4px 16px var(--primary-glow);
         }
+
+        /* Quality Check Card */
+        .quality-card {
+            background: rgba(13, 16, 28, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .quality-card.suitable {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .quality-card.warning {
+            border-color: rgba(245, 158, 11, 0.35);
+            background: rgba(245, 158, 11, 0.07);
+        }
+
+        .quality-card.neutral {
+            border-color: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .quality-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .quality-header-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quality-height-badge {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        .quality-card.suitable .quality-height-badge {
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .quality-card.warning .quality-height-badge {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        .quality-dim-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-family: var(--font-mono);
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 5px 10px;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .quality-dim-row .dim-label {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 0.05em;
+            flex-shrink: 0;
+        }
+
+        .quality-dim-row .dim-val {
+            color: #a5b4fc;
+        }
+
+        .quality-message {
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: var(--text-main);
+        }
+
+        .quality-card.warning .quality-message {
+            color: #fde68a;
+        }
+
+        .quality-card.suitable .quality-message {
+            color: #a7f3d0;
+        }
+
+        /* Crop Controls */
+        .crop-control-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-main);
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+            font-family: var(--font-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        /* Crop Selection Overlay inside Image Viewer */
+        .crop-overlay-container {
+            position: absolute;
+            cursor: crosshair;
+            user-select: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .crop-box {
+            position: absolute;
+            border: 2px dashed #6366f1;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65);
+            pointer-events: all;
+            cursor: move;
+        }
+
+        .crop-size-tag {
+            position: absolute;
+            bottom: -26px;
+            left: 0;
+            background: rgba(15, 16, 22, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            color: #f3f4f6;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: 2px 6px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .crop-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #6366f1;
+            border: 1.5px solid #ffffff;
+            border-radius: 2px;
+        }
+
+        .crop-handle.tl { top: -6px; left: -6px; cursor: nwse-resize; }
+        .crop-handle.tr { top: -6px; right: -6px; cursor: nesw-resize; }
+        .crop-handle.bl { bottom: -6px; left: -6px; cursor: nesw-resize; }
+        .crop-handle.br { bottom: -6px; right: -6px; cursor: nwse-resize; }
+
+        .crop-viewer-toolbar {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 18, 32, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 15;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        .crop-toolbar-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .crop-toolbar-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-crop-action {
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            font-family: var(--font-main);
+        }
+
+        .btn-crop-action.apply {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-crop-action.apply:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-crop-action.cancel {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        .btn-crop-action.cancel:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
     </style>
 </head>
 <body>
@@ -544,6 +797,35 @@
                 <p>Drag image here or click to browse</p>
                 <span>Supports JPG, PNG (Max 10MB)</span>
                 <input type="file" id="imageInput" accept="image/png, image/jpeg, image/jpg">
+            </div>
+
+            <!-- Quality Analysis Card (Hidden until image uploaded) -->
+            <div id="qualityCard" class="quality-card" style="display: none;">
+                <div class="quality-card-header">
+                    <div class="quality-header-title">
+                        <span id="qualityStatusIcon">🔍</span>
+                        <span>IMAGE QUALITY CHECK</span>
+                    </div>
+                    <div id="qualityHeightBadge" class="quality-height-badge">-- px</div>
+                </div>
+                <!-- Dimensions Row: Displays Original Crop & Processed Dimensions -->
+                <div id="qualityDimensionsRow" class="quality-dim-row" style="display: none;">
+                    <span class="dim-label">Dimensions:</span>
+                    <span id="qualityDimensionsText" class="dim-val">--</span>
+                </div>
+                <div id="qualityMessage" class="quality-message">
+                    Analyzing character size...
+                </div>
+            </div>
+
+            <!-- Image Crop Action Bar (Hidden until image uploaded) -->
+            <div id="cropControlGroup" class="crop-control-group" style="display: none;">
+                <button type="button" id="btnCropToggle" class="btn-secondary">
+                    <span>✂️</span> Crop Image
+                </button>
+                <button type="button" id="btnResetCrop" class="btn-secondary" style="display: none;">
+                    <span>🔄</span> Reset Crop
+                </button>
             </div>
 
             <!-- Model Switcher Control -->
@@ -627,6 +909,30 @@
                             Upload a document image and click "Extract Text" to run predictions.
                         </div>
                         <img id="preview" alt="Document Visualization">
+
+                        <!-- Interactive Crop Selection Overlay -->
+                        <div id="cropOverlay" class="crop-overlay-container" style="display: none;">
+                            <div id="cropBox" class="crop-box" style="display: none;">
+                                <div id="cropSizeTag" class="crop-size-tag">0 × 0 px</div>
+                                <div class="crop-handle tl" data-handle="tl"></div>
+                                <div class="crop-handle tr" data-handle="tr"></div>
+                                <div class="crop-handle bl" data-handle="bl"></div>
+                                <div class="crop-handle br" data-handle="br"></div>
+                            </div>
+                        </div>
+
+                        <!-- Crop Action Bar in Viewer -->
+                        <div id="cropViewerToolbar" class="crop-viewer-toolbar" style="display: none;">
+                            <span class="crop-toolbar-hint">Drag box to position or handles to resize</span>
+                            <div class="crop-toolbar-actions">
+                                <button type="button" id="btnApplyCrop" class="btn-crop-action apply">
+                                    <span>✓</span> Apply Crop
+                                </button>
+                                <button type="button" id="btnCancelCrop" class="btn-crop-action cancel">
+                                    <span>✕</span> Cancel
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -657,7 +963,26 @@
         const preview = document.getElementById('preview');
         const extractBtn = document.getElementById('extractBtn');
         const viewerPlaceholder = document.getElementById('viewerPlaceholder');
+        const imageViewer = document.getElementById('imageViewer');
         
+        const qualityCard = document.getElementById('qualityCard');
+        const qualityStatusIcon = document.getElementById('qualityStatusIcon');
+        const qualityHeightBadge = document.getElementById('qualityHeightBadge');
+        const qualityDimensionsRow = document.getElementById('qualityDimensionsRow');
+        const qualityDimensionsText = document.getElementById('qualityDimensionsText');
+        const qualityMessage = document.getElementById('qualityMessage');
+        
+        const cropControlGroup = document.getElementById('cropControlGroup');
+        const btnCropToggle = document.getElementById('btnCropToggle');
+        const btnResetCrop = document.getElementById('btnResetCrop');
+        
+        const cropOverlay = document.getElementById('cropOverlay');
+        const cropBox = document.getElementById('cropBox');
+        const cropSizeTag = document.getElementById('cropSizeTag');
+        const cropViewerToolbar = document.getElementById('cropViewerToolbar');
+        const btnApplyCrop = document.getElementById('btnApplyCrop');
+        const btnCancelCrop = document.getElementById('btnCancelCrop');
+
         const loadingOverlay = document.getElementById('loadingOverlay');
         const loadingPhase = document.getElementById('loadingPhase');
         
@@ -665,7 +990,19 @@
         const copyBtn = document.getElementById('copyBtn');
         const engineBadge = document.getElementById('engineBadge');
         
+        let originalFile = null;
         let selectedFile = null;
+        let originalDataUrl = null;
+        let originalImageObj = new Image();
+        let isCropped = false;
+        let isCroppingActive = false;
+
+        // Crop Box state in cropOverlay coordinates
+        let boxState = { x: 0, y: 0, w: 0, h: 0 };
+        let isDraggingBox = false;
+        let isResizingHandle = null;
+        let dragStart = { x: 0, y: 0 };
+        let boxStart = { x: 0, y: 0, w: 0, h: 0 };
 
         // 1. Drag & Drop Handlers
         dropZone.addEventListener('click', () => imageInput.click());
@@ -693,25 +1030,338 @@
 
         function handleFileSelection(file) {
             if (file && file.type.startsWith('image/')) {
+                originalFile = file;
                 selectedFile = file;
+                isCropped = false;
                 extractBtn.disabled = false;
                 viewerPlaceholder.style.display = 'none';
+                closeCropMode();
                 
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    preview.src = e.target.result;
+                    originalDataUrl = e.target.result;
+                    preview.src = originalDataUrl;
                     preview.style.display = 'block';
-                    // Reset results views
-                    extractedTextArea.textContent = "Click 'Extract Text' to process.";
-                    copyBtn.disabled = true;
-                    engineBadge.className = "status-badge";
-                    engineBadge.innerHTML = "⚡ File Loaded";
+
+                    originalImageObj = new Image();
+                    originalImageObj.onload = () => {
+                        cropControlGroup.style.display = 'flex';
+                        btnResetCrop.style.display = 'none';
+                        btnCropToggle.classList.remove('active');
+                        
+                        // Reset results views
+                        extractedTextArea.textContent = "Click 'Extract Text' to process.";
+                        copyBtn.disabled = true;
+                        engineBadge.className = "status-badge";
+                        engineBadge.innerHTML = "⚡ File Loaded";
+
+                        // Run automatic image quality check
+                        runQualityCheck(originalFile);
+                    };
+                    originalImageObj.src = originalDataUrl;
                 };
                 reader.readAsDataURL(file);
             } else {
                 alert("Please select a valid image file (JPG or PNG).");
             }
         }
+
+        // ==========================================
+        // Automatic Image Quality Checker
+        // ==========================================
+        async function runQualityCheck(file) {
+            if (!file) return;
+            qualityCard.style.display = 'block';
+            qualityCard.className = 'quality-card neutral';
+            qualityStatusIcon.textContent = '⏳';
+            qualityHeightBadge.textContent = 'Estimating...';
+            qualityMessage.textContent = 'Analyzing image with OpenCV to estimate character height...';
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const res = await fetch('/check_quality', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (res.ok && data.status === 'success') {
+                    const origH = (data.original_text_height !== undefined && data.original_text_height !== null)
+                        ? data.original_text_height
+                        : data.estimated_height;
+
+                    if (origH !== null && origH !== undefined) {
+                        if (data.upscale_factor > 1) {
+                            qualityHeightBadge.textContent = `${origH} px (Orig)`;
+                        } else {
+                            qualityHeightBadge.textContent = `${origH} px`;
+                        }
+                    } else {
+                        qualityHeightBadge.textContent = 'N/A';
+                    }
+
+                    // Display both original crop dimensions and processed dimensions
+                    if (data.original_dimensions && data.processed_dimensions) {
+                        qualityDimensionsRow.style.display = 'flex';
+                        if (data.upscale_factor > 1) {
+                            qualityDimensionsText.textContent = `${data.original_dimensions[0]} × ${data.original_dimensions[1]} px → ${data.processed_dimensions[0]} × ${data.processed_dimensions[1]} px (${data.upscale_factor}× upscaled)`;
+                        } else {
+                            qualityDimensionsText.textContent = `${data.original_dimensions[0]} × ${data.original_dimensions[1]} px (1× original)`;
+                        }
+                    } else {
+                        qualityDimensionsRow.style.display = 'none';
+                    }
+
+                    qualityMessage.textContent = data.message;
+
+                    if (data.warning) {
+                        qualityCard.className = 'quality-card warning';
+                        qualityStatusIcon.textContent = '⚠️';
+                    } else if (data.is_suitable) {
+                        qualityCard.className = 'quality-card suitable';
+                        qualityStatusIcon.textContent = '✅';
+                    } else {
+                        qualityCard.className = 'quality-card neutral';
+                        qualityStatusIcon.textContent = 'ℹ️';
+                    }
+                } else {
+                    qualityDimensionsRow.style.display = 'none';
+                    qualityCard.className = 'quality-card warning';
+                    qualityStatusIcon.textContent = '⚠️';
+                    qualityHeightBadge.textContent = 'Error';
+                    qualityMessage.textContent = data.error || 'Unable to check image quality.';
+                }
+            } catch (err) {
+                console.error('Quality check error:', err);
+                qualityCard.className = 'quality-card neutral';
+                qualityStatusIcon.textContent = 'ℹ️';
+                qualityHeightBadge.textContent = 'N/A';
+                qualityMessage.textContent = 'Unable to estimate text size. You can still proceed with processing.';
+            }
+        }
+
+        // ==========================================
+        // Interactive Image Cropping Logic
+        // ==========================================
+        btnCropToggle.addEventListener('click', () => {
+            if (isCroppingActive) {
+                closeCropMode();
+            } else {
+                openCropMode();
+            }
+        });
+
+        btnCancelCrop.addEventListener('click', () => {
+            closeCropMode();
+        });
+
+        btnResetCrop.addEventListener('click', () => {
+            if (!originalFile) return;
+            selectedFile = originalFile;
+            preview.src = originalDataUrl;
+            isCropped = false;
+            btnResetCrop.style.display = 'none';
+            btnCropToggle.classList.remove('active');
+            closeCropMode();
+
+            engineBadge.className = "status-badge";
+            engineBadge.innerHTML = "⚡ Original Restored";
+            extractedTextArea.textContent = "Original image restored. Click 'Extract Text' to process.";
+            copyBtn.disabled = true;
+
+            runQualityCheck(originalFile);
+        });
+
+        function updateCropOverlayBounds() {
+            if (!preview || preview.style.display === 'none') return;
+            const pRect = preview.getBoundingClientRect();
+            const vRect = imageViewer.getBoundingClientRect();
+
+            cropOverlay.style.left = (pRect.left - vRect.left) + 'px';
+            cropOverlay.style.top = (pRect.top - vRect.top) + 'px';
+            cropOverlay.style.width = pRect.width + 'px';
+            cropOverlay.style.height = pRect.height + 'px';
+        }
+
+        function setBoxPosition(x, y, w, h) {
+            const pRect = preview.getBoundingClientRect();
+            const maxW = pRect.width;
+            const maxH = pRect.height;
+
+            w = Math.max(20, Math.min(w, maxW));
+            h = Math.max(20, Math.min(h, maxH));
+            x = Math.max(0, Math.min(x, maxW - w));
+            y = Math.max(0, Math.min(y, maxH - h));
+
+            boxState = { x, y, w, h };
+
+            cropBox.style.left = x + 'px';
+            cropBox.style.top = y + 'px';
+            cropBox.style.width = w + 'px';
+            cropBox.style.height = h + 'px';
+            cropBox.style.display = 'block';
+
+            // Natural pixel dimensions
+            const scaleX = (isCropped ? selectedFile : originalFile) ? originalImageObj.naturalWidth / maxW : 1;
+            const scaleY = (isCropped ? selectedFile : originalFile) ? originalImageObj.naturalHeight / maxH : 1;
+            const natW = Math.round(w * scaleX);
+            const natH = Math.round(h * scaleY);
+            cropSizeTag.textContent = `${natW} × ${natH} px`;
+        }
+
+        function openCropMode() {
+            if (!selectedFile || preview.style.display === 'none') return;
+            updateCropOverlayBounds();
+            cropOverlay.style.display = 'block';
+            cropViewerToolbar.style.display = 'flex';
+            btnCropToggle.classList.add('active');
+            isCroppingActive = true;
+
+            // Initialize default centered crop box (80% of current preview)
+            const pRect = preview.getBoundingClientRect();
+            const initW = Math.round(pRect.width * 0.8);
+            const initH = Math.round(pRect.height * 0.8);
+            const initX = Math.round((pRect.width - initW) / 2);
+            const initY = Math.round((pRect.height - initH) / 2);
+            setBoxPosition(initX, initY, initW, initH);
+        }
+
+        function closeCropMode() {
+            cropOverlay.style.display = 'none';
+            cropViewerToolbar.style.display = 'none';
+            btnCropToggle.classList.remove('active');
+            isCroppingActive = false;
+            isDraggingBox = false;
+            isResizingHandle = null;
+        }
+
+        window.addEventListener('resize', () => {
+            if (isCroppingActive) {
+                updateCropOverlayBounds();
+            }
+        });
+
+        // Mouse Drag & Resize Handlers on Crop Overlay
+        cropOverlay.addEventListener('mousedown', (e) => {
+            const handle = e.target.getAttribute('data-handle');
+            if (handle) {
+                e.stopPropagation();
+                isResizingHandle = handle;
+                dragStart = { x: e.clientX, y: e.clientY };
+                boxStart = { ...boxState };
+            } else if (e.target === cropBox || cropBox.contains(e.target)) {
+                e.stopPropagation();
+                isDraggingBox = true;
+                dragStart = { x: e.clientX, y: e.clientY };
+                boxStart = { ...boxState };
+            } else {
+                // Click outside crop box: start drawing a new crop box
+                const oRect = cropOverlay.getBoundingClientRect();
+                const startX = e.clientX - oRect.left;
+                const startY = e.clientY - oRect.top;
+                isResizingHandle = 'draw_new';
+                dragStart = { x: startX, y: startY };
+                boxStart = { x: startX, y: startY, w: 0, h: 0 };
+                setBoxPosition(startX, startY, 20, 20);
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isCroppingActive) return;
+
+            if (isDraggingBox) {
+                const dx = e.clientX - dragStart.x;
+                const dy = e.clientY - dragStart.y;
+                setBoxPosition(boxStart.x + dx, boxStart.y + dy, boxStart.w, boxStart.h);
+            } else if (isResizingHandle === 'draw_new') {
+                const oRect = cropOverlay.getBoundingClientRect();
+                const curX = Math.max(0, Math.min(oRect.width, e.clientX - oRect.left));
+                const curY = Math.max(0, Math.min(oRect.height, e.clientY - oRect.top));
+                const newX = Math.min(dragStart.x, curX);
+                const newY = Math.min(dragStart.y, curY);
+                const newW = Math.abs(curX - dragStart.x);
+                const newH = Math.abs(curY - dragStart.y);
+                setBoxPosition(newX, newY, newW, newH);
+            } else if (isResizingHandle) {
+                const dx = e.clientX - dragStart.x;
+                const dy = e.clientY - dragStart.y;
+                let { x, y, w, h } = boxStart;
+
+                if (isResizingHandle === 'br') {
+                    w += dx;
+                    h += dy;
+                } else if (isResizingHandle === 'bl') {
+                    x += dx;
+                    w -= dx;
+                    h += dy;
+                } else if (isResizingHandle === 'tr') {
+                    y += dy;
+                    w += dx;
+                    h -= dy;
+                } else if (isResizingHandle === 'tl') {
+                    x += dx;
+                    y += dy;
+                    w -= dx;
+                    h -= dy;
+                }
+                setBoxPosition(x, y, w, h);
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDraggingBox = false;
+            isResizingHandle = null;
+        });
+
+        // Apply Crop Button
+        btnApplyCrop.addEventListener('click', () => {
+            if (!originalImageObj || !originalFile) return;
+
+            const pRect = preview.getBoundingClientRect();
+            const scaleX = originalImageObj.naturalWidth / pRect.width;
+            const scaleY = originalImageObj.naturalHeight / pRect.height;
+
+            const natX = Math.max(0, Math.round(boxState.x * scaleX));
+            const natY = Math.max(0, Math.round(boxState.y * scaleY));
+            const natW = Math.min(originalImageObj.naturalWidth - natX, Math.round(boxState.w * scaleX));
+            const natH = Math.min(originalImageObj.naturalHeight - natY, Math.round(boxState.h * scaleY));
+
+            if (natW < 20 || natH < 20) {
+                alert("Selected crop area is too small. Please select a larger region (at least 20×20 pixels).");
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = natW;
+            canvas.height = natH;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(originalImageObj, natX, natY, natW, natH, 0, 0, natW, natH);
+
+            const mimeType = originalFile.type || 'image/jpeg';
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    alert("Failed to create cropped image.");
+                    return;
+                }
+                selectedFile = new File([blob], "crop_" + originalFile.name, { type: mimeType });
+                preview.src = URL.createObjectURL(blob);
+                isCropped = true;
+                btnResetCrop.style.display = 'flex';
+                closeCropMode();
+
+                engineBadge.className = "status-badge active";
+                engineBadge.innerHTML = `✂️ Cropped (${natW}×${natH}px)`;
+                extractedTextArea.textContent = "Crop applied! Click 'Extract Text' to process the cropped area.";
+                copyBtn.disabled = true;
+
+                // Automatically re-analyze quality on the cropped image
+                runQualityCheck(selectedFile);
+            }, mimeType, 0.98);
+        });
 
         // 2. Loading phases feedback
         const phases = [

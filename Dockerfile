@@ -26,6 +26,10 @@ RUN pip install --no-cache-dir --retries 5 --timeout 120 torch==2.0.1 torchvisio
 # Install remaining Python dependencies
 RUN pip install --no-cache-dir --retries 5 --timeout 120 -r requirements.txt
 
+# Ensure only opencv-python-headless is installed to prevent conflict with opencv-python
+RUN pip uninstall -y opencv-python opencv-python-headless && \
+    pip install --no-cache-dir --no-deps opencv-python-headless==4.9.0.80
+
 # Copy application files
 COPY . .
 
